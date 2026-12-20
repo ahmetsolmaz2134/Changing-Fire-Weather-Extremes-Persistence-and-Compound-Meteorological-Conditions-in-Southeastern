@@ -136,7 +136,19 @@ The event summary reports the following P90 characteristics:
 
 Diyarbakır has the largest number of P90 events (609) and the highest reported annual event rate (13.53). Şırnak has the longest mean P90 event duration (4.10 days), while Siirt has the longest individual P90 event duration (41 days). The distinction between event frequency and event persistence is important: a province may experience fewer events but have longer threshold-exceedance episodes.
 
-The event table also reports 3,766 P90 events in total across the nine provinces (sum of the provincial counts). This is the sum of province-specific event records, not a count of unique regional events.
+The event table also reports 4,592 P90 events in total across the nine provinces (sum of the provincial counts). This is the sum of province-specific event records, not a count of unique regional events.
+
+
+### 4A. Threshold-specific event structure and annual concentration
+
+The event-duration output allows the P90 results to be examined alongside more restrictive P95 and P99 thresholds. Across the nine provinces, the event table records **3,267 P95 episodes** and **987 P99 episodes**, summing the province-level event counts. These totals are distinct from the daily exceedance-day counts reported in the annual-frequency file.
+
+At P95, Diyarbakır records the largest number of episodes (423; 9.40 per year), closely followed by Batman (421; 9.36 per year). Kilis records the fewest P95 episodes (259; 5.76 per year). Mean P95 duration is longest in Kilis (3.17 days), while Şırnak has the longest single P95 episode (22 days). At P99, Batman has the largest episode count (125; 2.78 per year), whereas Kilis has the smallest (84; 1.87 per year). Mean P99 duration ranges from 1.32 days in Batman to 1.96 days in Kilis. The longest single P99 episode is reported for Şırnak (9 days).
+
+Mean exceedance intensity also differs among provinces and thresholds. For P90 episodes, the largest mean exceedance above the threshold is reported for Adıyaman (7.69 indicator units), followed by Şanlıurfa (6.23) and Gaziantep (5.33). At P95, Adıyaman again has the largest mean exceedance (8.00), while at P99 it has the largest mean exceedance (7.61). These values describe the mean amount by which the indicator exceeds the relevant province-specific threshold; they are not physical fire-intensity measurements.
+
+The annual-frequency file contains daily exceedance-day counts, rather than event counts. Summed across all nine provinces and all 45 years, it records 14,796 P90 exceedance days, 7,398 P95 exceedance days and 1,485 P99 exceedance days. The largest annual P90 and P95 counts occur in Şırnak in 2017 (75 and 52 days, respectively). The largest annual P99 count occurs in Kilis in 1985 (19 days). These isolated high-count years demonstrate substantial interannual variability, but do not by themselves establish a long-term trend.
+
 
 ### 5. Seasonal distribution
 
@@ -191,6 +203,16 @@ The annual persistence summary reports lag-1 autocorrelation values from 0.049 i
 
 The P80 positive-run summary reports a maximum positive run of two years for every province. Mean positive-run lengths range from 1.125 to 1.286 years. The Ferro–Segers extremal-index column is 1.000 for all provinces, whereas the five-year block estimates range from approximately 0.287 to 0.402. The difference between these estimators should be examined in relation to the event definition, sample size and clustering procedure; the two columns should not be treated as interchangeable estimates.
 
+
+### 7A. Persistence diagnostics and distributional validation
+
+The annual lag-1 autocorrelation estimates are positive in all nine provinces, but their magnitudes are modest and spatially variable. Şanlıurfa has the largest lag-1 ACF (0.340), followed by Siirt (0.256) and Gaziantep (0.249); Diyarbakır (0.049) and Mardin (0.062) have the smallest values. The corresponding lag-1 PACF values are effectively the same as the ACF values in the committed summary. These coefficients indicate limited year-to-year persistence in the annual indicator series rather than strong multi-year memory.
+
+The P80 run summary identifies seven to eight positive runs per province, with mean positive-run duration between 1.125 and 1.286 years and a maximum run of two years in every province. The five-year block extremal-index estimates range from 0.287 (Batman and Siirt) to 0.402 (Adıyaman, Gaziantep, Mardin and Şanlıurfa). By contrast, the Ferro–Segers estimates equal 1.000 for every province. This estimator disagreement is material: it indicates that conclusions about clustering of extremes depend on the estimator and event definition. Accordingly, the block estimates should be treated as sensitivity diagnostics, not as definitive evidence of a single regional clustering structure.
+
+The distributional goodness-of-fit output selects Gamma distributions for Adıyaman, Gaziantep, Kilis, Siirt and Şanlıurfa, and Log-Normal distributions for Batman, Diyarbakır, Mardin and Şırnak, according to the reported AIC-based selection. The KS p-values for both candidate distributions exceed 0.30 in all provinces. The FDR-adjusted KS values are also non-significant (0.9895 for the Log-Normal tests). Residual Shapiro–Wilk p-values range from 0.1178 to 0.7766, and none is significant after FDR correction. These diagnostics do not provide evidence to reject the tested distributions or residual-normality assumptions at the 0.05 level; however, non-significance should not be interpreted as proof that a model is correct, particularly with only 45 annual observations per province.
+
+
 ### 8. Compound hot–dry and hot–dry–windy conditions
 
 The compound-event summary is based on 45 annual observations per province.
@@ -208,6 +230,14 @@ The compound-event summary is based on 45 annual observations per province.
 | Şanlıurfa | 6 | 13.33 | 1 | 2.22 |
 
 Adıyaman and Diyarbakır have the highest empirical hot–dry proportion (15.56%). Adıyaman has the highest empirical hot–dry–windy proportion (6.67%). Kilis has the lowest hot–dry proportion (8.89%). The Gaussian copula is listed as the preferred copula for all nine provinces in the committed summary. This selection should be interpreted alongside the copula diagnostics and the relatively small annual sample (n = 45).
+
+
+### 8A. Empirical and copula-based joint-probability curves
+
+The copula output provides empirical joint probabilities alongside fitted Gaussian- and Student-t-copula curves over quantiles from 0.50 to 0.90. At the 0.90 quantile, the empirical joint probability is 0.0222 for most provinces; Batman and Siirt report 0.0444. The fitted Gaussian values at this quantile range from 0.0207 in Şırnak to 0.0338 in Diyarbakır, while the Student-t estimates are very similar (0.0204–0.0337). At the median quantile, empirical joint probabilities range from 0.3111 in Siirt to 0.3556 in Diyarbakır and Mardin.
+
+The close numerical agreement between the two fitted copula families across much of the reported quantile range is consistent with the repository summary selecting the Gaussian copula for all nine provinces. Nevertheless, the empirical probabilities are based on 45 annual observations, so the upper-quantile estimates are supported by very few observations. The fitted curves should therefore be treated as exploratory dependence summaries, not as precise estimates of rare-event probabilities. The copula results concern the co-occurrence structure of the variables used in the model; they do not quantify observed wildfire occurrence.
+
 
 ### 9. PCA and hierarchical clustering
 
