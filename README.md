@@ -1,39 +1,41 @@
 # Changing Fire Weather Extremes, Persistence and Compound Meteorological Conditions in Southeastern Türkiye (1981–2025)
 
 **Researcher:** Ahmet Solmaz  
-**Study area:** Southeastern Türkiye (nine provinces)  
 **Study period:** 1981–2025  
-**Primary data source:** NASA POWER  
+**Spatial coverage:** Nine provinces in Southeastern Türkiye  
+**Data source:** NASA POWER  
 **Analysis environment:** R
 
 ---
 
 ## Abstract
 
-This study examines the temporal behaviour, intensity, persistence and multivariate structure of meteorological conditions that may favour fire development and spread across nine provinces in Southeastern Türkiye. Daily meteorological inputs from NASA POWER are used to construct fire-weather indicators and investigate extreme conditions, temporal changes, inter-provincial contrasts and compound hot–dry–windy conditions. The analytical framework combines descriptive statistics, percentile thresholds, non-parametric comparisons, trend and change-point methods, extreme value modelling, temporal-dependence diagnostics, copula models, principal component analysis and hierarchical clustering.
+This research investigates the climatological characteristics of fire-conducive weather conditions across Adıyaman, Batman, Diyarbakır, Gaziantep, Kilis, Mardin, Siirt, Şırnak and Şanlıurfa during 1981–2025. The analysis examines the distribution and threshold exceedance of a derived Fire Weather Index (FWI) indicator, the temporal persistence and duration of extreme episodes, inter-provincial differences, extreme-value behaviour, and the co-occurrence of hot, dry and windy conditions.
 
-The study is an assessment of **fire-conducive meteorological conditions**. It does not model observed wildfire ignition, burned area, fire perimeters or fire impacts, and therefore should not be interpreted as a wildfire-occurrence prediction model.
+The analytical workflow combines descriptive statistics, percentile-based event identification, non-parametric group comparisons, bootstrap confidence intervals, extreme-value models (GEV and GPD/POT), dependence diagnostics, copula-based joint-event analysis, principal component analysis (PCA) and hierarchical clustering. The repository contains ten stages of R scripts and associated Excel/CSV outputs, together with 61 PNG figures.
 
-## Why was this study conducted?
+**Scope:** this is a climatological analysis of meteorological conditions that may be conducive to fire. It does not analyse observed wildfire ignition, fire counts, burned area, fire perimeters or fire impacts. Its results must not be interpreted as observed wildfire risk or as a prediction of wildfire occurrence.
 
-Fire weather is not determined by temperature alone. High temperatures, low atmospheric humidity, precipitation deficits and wind can occur together, potentially creating meteorological conditions favourable to fuel drying and fire spread. Their frequency and persistence may also vary substantially between neighbouring provinces.
+## Research rationale and objectives
 
-The study was designed to address four connected research needs:
+Fire-conducive weather emerges from the interaction of several atmospheric conditions rather than temperature alone. Elevated temperature, low relative humidity, limited precipitation and wind can combine to favour atmospheric and fuel drying and conditions conducive to fire spread. The frequency, intensity, persistence and seasonal timing of these combinations may differ across neighbouring provinces.
 
-1. Determine how fire-weather indicators and their extreme values vary across Southeastern Türkiye.
-2. quantify the frequency, intensity, duration and seasonal concentration of extreme fire-weather conditions.
-3. Examine temporal dependence, structural changes and the statistical behaviour of rare extremes.
-4. Evaluate whether compound hot–dry and hot–dry–windy conditions differ among provinces and how the meteorological variables co-vary.
+The study was designed to:
 
-The regional, multi-method design is intended to provide a reproducible climatological assessment that can inform further research on climate-related fire-weather exposure. It does not attribute changes to anthropogenic climate change and does not establish ecological or fire-risk outcomes without independent fire and fuel data.
+1. Characterise the spatial distribution of the derived fire-weather indicator across nine provinces.
+2. Quantify extreme indicator values using P90, P95 and P99 thresholds and describe event frequency, intensity and duration.
+3. Examine temporal dependence and persistence in annual indicator series.
+4. Evaluate distributional differences between provinces using non-parametric tests and multivariate methods.
+5. Characterise rare extremes using GEV and GPD/POT approaches and compare stationary and non-stationary specifications.
+6. Quantify the empirical co-occurrence of hot–dry and hot–dry–windy annual conditions and examine dependence using copula models.
 
-## Study area
+The regional focus provides a consistent framework for comparing climatological patterns within Southeastern Türkiye. The study does not, by itself, attribute any detected pattern to anthropogenic climate change or establish a causal relationship between weather and wildfire occurrence.
 
-The analysis covers Adıyaman, Batman, Diyarbakır, Gaziantep, Kilis, Mardin, Siirt, Şırnak and Şanlıurfa. Each province is treated as a separate analytical unit to support inter-provincial comparison over the common 1981–2025 period.
+## Study area and data
 
-## Data
+The study covers nine provinces: Adıyaman, Batman, Diyarbakır, Gaziantep, Kilis, Mardin, Siirt, Şırnak and Şanlıurfa.
 
-Daily meteorological variables are obtained from the [NASA POWER project](https://power.larc.nasa.gov/).
+Daily meteorological inputs are obtained from [NASA POWER](https://power.larc.nasa.gov/).
 
 | Variable | NASA POWER parameter | Unit |
 |---|---|---|
@@ -45,316 +47,355 @@ Daily meteorological variables are obtained from the [NASA POWER project](https:
 | Corrected precipitation | `PRECTOTCORR` | mm day⁻¹ |
 | All-sky surface shortwave radiation | `ALLSKY_SFC_SW_DWN` | MJ m⁻² day⁻¹ |
 
-NASA POWER is a gridded/reanalysis-supported data product. These data are not equivalent to quality-controlled in-situ station observations. Spatial representativeness, temporal aggregation, missing values and parameter definitions should be considered when interpreting results.
+NASA POWER provides gridded meteorological estimates rather than conventional point-station observations. Spatial representativeness and differences between gridded daily products and station observations should therefore be considered when interpreting the results.
 
-## Analytical workflow
+## Methods
 
-The repository contains ten analytical stages, with R scripts, tabular outputs and figure files.
+The repository is organised into ten analytical stages:
 
-1. **Descriptive climatology:** summary statistics and provincial distributions.
-2. **Fire-weather index calculations:** moisture and spread-related components, with an explicit distinction between standard FWI and a data-derived proxy.
-3. **Extreme-event identification:** P90, P95 and P99 thresholds; annual frequency, seasonal occurrence, intensity and duration.
-4. **Trend analysis:** Mann–Kendall, Sen-type slope estimates, regression-based summaries and supporting diagnostics.
-5. **Change-point analysis:** Pettitt, PELT and multiple segmentation outputs.
-6. **Extreme Value Theory:** annual maxima/GEV, peaks-over-threshold/GPD, return levels and stationary versus non-stationary model comparison.
-7. **Persistence and temporal dependence:** ACF, PACF, runs, event spells, declustering and extremal-index estimates.
-8. **Compound extremes:** hot–dry and hot–dry–windy event frequencies, conditional probabilities and copula-based dependence.
-9. **Inter-provincial comparison:** Kruskal–Wallis, pairwise post-hoc comparisons, Spearman association, PCA and Ward hierarchical clustering.
-10. **Statistical validation:** bootstrap confidence intervals, goodness-of-fit summaries, residual diagnostics and false-discovery-rate (FDR) adjustment.
+1. **Descriptive statistics:** provincial summaries and distributional visualisation.
+2. **Fire-weather indicator components:** calculation and visual assessment of the FWI-related components.
+3. **Extreme-event analysis:** P90, P95 and P99 thresholds; event frequency, intensity and duration; seasonal distribution.
+4. **Trend analysis:** annual and component-level trend assessment, including Mann–Kendall/Sen and regression-related outputs.
+5. **Change-point analysis:** Pettitt, PELT and multiple change-point segmentation.
+6. **Extreme Value Theory:** GEV annual maxima and GPD/POT threshold exceedances; return-level estimates; stationary/non-stationary comparison.
+7. **Persistence and dependence:** ACF, PACF, run-based summaries, event spells and extremal-index estimates.
+8. **Compound extremes:** hot–dry and hot–dry–windy event summaries, conditional/joint probabilities and Gaussian/Student-t copula outputs.
+9. **Inter-provincial comparison:** Kruskal–Wallis, Holm-adjusted pairwise comparisons, Spearman correlation, PCA and Ward hierarchical clustering.
+10. **Statistical validation:** bootstrap confidence intervals, distributional goodness-of-fit, residual diagnostics and FDR-adjusted results.
 
-## Selected quantitative findings
+## Results
 
-The values below are transcribed from the repository's committed CSV outputs. They are descriptive summaries of the current analysis files, not independent validation of the underlying data or code.
+All numerical results in this section are taken from the committed CSV output files in this repository. Values are reported as stored in those files; they have not been independently recomputed from the underlying daily NASA POWER input data.
 
-### 1. Inter-provincial differences
+### 1. Inter-provincial differences: Kruskal–Wallis tests
 
-The Kruskal–Wallis tests indicate differences among the nine provincial groups for all five reported variables:
+The Kruskal–Wallis output indicates statistically significant differences among the nine provincial groups for each of the five variables tested.
 
-| Variable | H statistic | p-value | Epsilon-squared |
-|---|---:|---:|---:|
-| FWI indicator | 183.25 | 2.14 × 10⁻³⁵ | 0.443 |
-| Maximum temperature | 300.48 | 3.26 × 10⁻⁶⁰ | 0.739 |
-| Relative humidity | 288.11 | 1.39 × 10⁻⁵⁷ | 0.707 |
-| Wind speed | 380.57 | 2.67 × 10⁻⁷⁷ | 0.941 |
-| Precipitation | 73.57 | 9.53 × 10⁻¹³ | 0.166 |
+| Variable | H statistic | df | p-value | Epsilon-squared |
+|---|---:|---:|---:|---:|
+| FWI indicator | 183.246 | 8 | 2.14 × 10⁻³⁵ | 0.443 |
+| Maximum temperature | 300.476 | 8 | 3.26 × 10⁻⁶⁰ | 0.739 |
+| Relative humidity | 288.115 | 8 | 1.39 × 10⁻⁵⁷ | 0.707 |
+| Wind speed | 380.572 | 8 | 2.67 × 10⁻⁷⁷ | 0.941 |
+| Precipitation | 73.571 | 8 | 9.53 × 10⁻¹³ | 0.166 |
 
-These results indicate substantial between-province heterogeneity in the analysed distributions. They do not, by themselves, identify which pairs of provinces differ; the Holm-adjusted post-hoc output should be consulted for pairwise interpretation.
+The largest reported epsilon-squared value is for wind speed (0.941), followed by maximum temperature (0.739) and relative humidity (0.707). These statistics indicate strong between-group separation in the analysed data. The omnibus test does not identify which specific province pairs differ; pairwise interpretation requires the Holm-adjusted post-hoc results.
 
-### 2. Provincial mean FWI-indicator estimates
+### 2. Provincial mean FWI indicator and bootstrap confidence intervals
 
-The bootstrap summary (45 annual observations per province) reports the following mean values and 95% confidence intervals:
+The bootstrap output contains 45 annual observations for each province.
 
-| Province | Mean | 95% CI |
+| Province | Mean FWI indicator | 95% bootstrap CI |
 |---|---:|---:|
-| Adıyaman | 39.17 | 37.94–40.39 |
-| Batman | 32.53 | 31.58–33.57 |
-| Diyarbakır | 35.55 | 34.40–36.71 |
-| Gaziantep | 42.31 | 40.91–43.69 |
-| Kilis | 37.06 | 35.83–38.36 |
-| Mardin | 37.36 | 36.35–38.37 |
-| Siirt | 33.78 | 32.74–34.87 |
-| Şırnak | 37.73 | 36.78–38.74 |
-| Şanlıurfa | 47.01 | 45.42–48.54 |
+| Adıyaman | 39.168 | 37.942–40.386 |
+| Batman | 32.528 | 31.581–33.566 |
+| Diyarbakır | 35.549 | 34.397–36.709 |
+| Gaziantep | 42.312 | 40.915–43.692 |
+| Kilis | 37.059 | 35.825–38.357 |
+| Mardin | 37.363 | 36.346–38.371 |
+| Siirt | 33.781 | 32.741–34.872 |
+| Şırnak | 37.729 | 36.776–38.742 |
+| Şanlıurfa | 47.007 | 45.417–48.537 |
 
-Within this output, Şanlıurfa has the highest reported mean (47.01), while Batman has the lowest (32.53). These are model-derived indicator summaries and should not be read as observed fire incidence or direct measures of actual fire danger.
+Şanlıurfa has the highest mean in this table (47.007), while Batman has the lowest (32.528). Gaziantep has the second-highest mean (42.312). These are summaries of the derived indicator and not measurements of wildfire frequency, burned area or ecological fire danger.
 
-### 3. Extreme thresholds and event duration
+### 3. Extreme thresholds
 
-The provincial P95 thresholds range from 50.39 in Kilis to 73.94 in Şanlıurfa. The P99 thresholds range from 59.46 in Kilis to 86.34 in Şanlıurfa.
+The province-specific thresholds show substantial spatial variation.
 
-At the P90 threshold, the event-summary table reports the highest mean event duration in Şırnak (4.10 days), closely followed by Kilis (4.01 days). The longest single P90 spell recorded in that table is 41 days in Siirt. These values describe threshold-defined indicator spells, not the duration of actual wildfires.
+| Province | P90 | P95 | P99 | Maximum |
+|---|---:|---:|---:|---:|
+| Adıyaman | 53.451 | 60.102 | 75.740 | 123.001 |
+| Batman | 55.332 | 59.051 | 64.805 | 86.420 |
+| Diyarbakır | 59.385 | 63.559 | 70.635 | 91.731 |
+| Gaziantep | 60.179 | 65.903 | 76.478 | 112.377 |
+| Kilis | 45.204 | 50.386 | 59.461 | 83.707 |
+| Mardin | 58.686 | 62.804 | 69.753 | 87.864 |
+| Siirt | 55.252 | 58.745 | 64.306 | 76.492 |
+| Şırnak | 61.528 | 65.125 | 70.380 | 86.225 |
+| Şanlıurfa | 67.878 | 73.940 | 86.338 | 116.413 |
 
-### 4. Seasonal concentration
+Şanlıurfa records the highest P90, P95 and P99 thresholds in the committed table. Kilis records the lowest P90, P95 and P99 thresholds. The largest maximum indicator value is reported for Adıyaman (123.001), followed by Şanlıurfa (116.413) and Gaziantep (112.377). Because thresholds are calculated separately by province, they describe within-province upper-tail behaviour and should not be treated as a common absolute danger classification across all provinces.
 
-The seasonal extreme-frequency output shows a strong concentration in **June–August (JJA)** across all nine provinces. The reported P90 seasonal rates for JJA range from approximately 31.59% in Kilis to 35.94% in Şanlıurfa. Winter (DJF) P90, P95 and P99 rates are reported as zero for all provinces in this table.
+### 4. Event frequency, intensity and duration
 
-### 5. Extreme value modelling
+The event summary reports the following P90 characteristics:
 
-The GEV annual-maximum output reports the largest observed annual maximum indicator value in Adıyaman (123.00), followed by Şanlıurfa (116.41) and Gaziantep (112.38).
+| Province | P90 events | Events per year | Mean duration (days) | Maximum duration (days) |
+|---|---:|---:|---:|---:|
+| Adıyaman | 557 | 12.38 | 2.95 | 24 |
+| Batman | 538 | 11.96 | 3.06 | 27 |
+| Diyarbakır | 609 | 13.53 | 2.70 | 21 |
+| Gaziantep | 477 | 10.60 | 3.45 | 22 |
+| Kilis | 410 | 9.11 | 4.01 | 28 |
+| Mardin | 548 | 12.18 | 3.00 | 35 |
+| Siirt | 466 | 10.36 | 3.53 | 41 |
+| Şırnak | 401 | 8.91 | 4.10 | 39 |
+| Şanlıurfa | 586 | 13.02 | 2.81 | 23 |
 
-The stationary versus non-stationary comparison selects a non-stationary specification for four provinces at the nominal 0.05 level:
+Diyarbakır has the largest number of P90 events (609) and the highest reported annual event rate (13.53). Şırnak has the longest mean P90 event duration (4.10 days), while Siirt has the longest individual P90 event duration (41 days). The distinction between event frequency and event persistence is important: a province may experience fewer events but have longer threshold-exceedance episodes.
 
-| Province | Likelihood-ratio p-value | Selected model |
+The event table also reports 3,766 P90 events in total across the nine provinces (sum of the provincial counts). This is the sum of province-specific event records, not a count of unique regional events.
+
+### 5. Seasonal distribution
+
+The seasonal output indicates that the largest P90, P95 and P99 rates occur in June–August (JJA) for every province. The reported JJA P90 rate ranges from 31.594 in Kilis to 35.942 in Şanlıurfa. The corresponding P95 rates range from 15.628 in Kilis to 18.527 in Gaziantep, while P99 rates range from 2.899 in Kilis to 3.865 in Gaziantep.
+
+The output reports zero DJF rates for all provinces at all three thresholds. These seasonal rates are interpreted according to the definitions and denominators used in the repository's seasonal summary table; they should not be interpreted as percentages of annual days unless that denominator is explicitly confirmed.
+
+### 6. Extreme Value Theory: GEV and GPD/POT
+
+The GEV parameter table contains 45 annual maxima per province. The largest reported annual maximum is 123.001 for Adıyaman, followed by 116.413 for Şanlıurfa and 112.377 for Gaziantep. The smallest is 76.492 for Siirt.
+
+The GPD/POT summary reports a province-specific threshold ranging from 50.386 in Kilis to 73.940 in Şanlıurfa. The table records 822 exceedances and an annual exceedance rate of 18.267 for each province. Because this same exceedance count and rate are repeated across provinces, the POT event definition, data extraction and calculation should be checked before these values are interpreted as province-specific exceedance rates.
+
+The stationary versus non-stationary comparison selects a non-stationary model at the nominal 0.05 level for four provinces:
+
+| Province | LRT p-value | Selected specification |
 |---|---:|---|
 | Diyarbakır | 0.0393 | Non-stationary |
 | Gaziantep | 0.0454 | Non-stationary |
 | Kilis | 0.0284 | Non-stationary |
 | Mardin | 0.0108 | Non-stationary |
+| Adıyaman | 0.7629 | Stationary |
+| Batman | 0.3441 | Stationary |
+| Siirt | 0.2885 | Stationary |
+| Şırnak | 0.2439 | Stationary |
+| Şanlıurfa | 0.6991 | Stationary |
 
-The remaining five provinces are labelled stationary in the current comparison table. These are nominal model-comparison results; the repository output does not show a multiplicity-adjusted p-value for this specific set of nine likelihood-ratio tests. Return-level estimates, especially 50- and 100-year values based on a 45-year record, carry substantial extrapolation uncertainty and must be interpreted cautiously.
+These are nominal p-values; the table does not provide a multiple-testing correction for the nine likelihood-ratio tests. Therefore, the four non-stationary selections should be treated as model-comparison signals requiring diagnostic review, rather than definitive evidence of temporal non-stationarity.
 
-### 6. Compound hot–dry and hot–dry–windy conditions
+The return-level table provides GEV, GPD/POT and non-stationary 2025 estimates for 2-, 5-, 10-, 20-, 50- and 100-year return periods. For the 100-year GEV return level, the reported values range from 78.837 in Siirt to 122.890 in Adıyaman. Such long return periods extrapolate beyond the 45-year annual-maxima record and should be presented with substantial caution, especially in the absence of confidence intervals and sensitivity diagnostics.
 
-Across the 45 annual observations per province, the compound summary reports:
+### 7. Persistence and temporal dependence
 
-- Hot–dry years: 4–7 years per province (8.89%–15.56%).
-- Hot–dry–windy years: 1–3 years per province (2.22%–6.67%).
-- The highest reported empirical hot–dry–windy proportion is in Adıyaman (6.67%).
-- The highest empirical hot–dry proportion is shared by Adıyaman and Diyarbakır (15.56%).
+The annual persistence summary reports lag-1 autocorrelation values from 0.049 in Diyarbakır to 0.340 in Şanlıurfa. The largest lag-1 values are Şanlıurfa (0.340), Siirt (0.256), Gaziantep (0.249) and Adıyaman (0.238). The smallest are Diyarbakır (0.049) and Mardin (0.062).
 
-The Gaussian copula is listed as the preferred copula for all nine provinces in the current summary. Copula selection and joint probabilities remain conditional on the event definitions, sample size, fitting procedure and goodness-of-fit diagnostics.
+The P80 positive-run summary reports a maximum positive run of two years for every province. Mean positive-run lengths range from 1.125 to 1.286 years. The Ferro–Segers extremal-index column is 1.000 for all provinces, whereas the five-year block estimates range from approximately 0.287 to 0.402. The difference between these estimators should be examined in relation to the event definition, sample size and clustering procedure; the two columns should not be treated as interchangeable estimates.
 
-### 7. PCA and provincial grouping
+### 8. Compound hot–dry and hot–dry–windy conditions
 
-The first principal component explains 61.50% of the variance and the second explains 20.67%; together they explain **82.16%**. Ward hierarchical clustering divides the nine provincial profiles into three groups in the committed output:
+The compound-event summary is based on 45 annual observations per province.
 
-- Cluster 1: Adıyaman, Gaziantep, Kilis
-- Cluster 2: Batman, Diyarbakır, Mardin, Siirt, Şırnak
-- Cluster 3: Şanlıurfa
+| Province | Hot–dry years | Hot–dry (%) | Hot–dry–windy years | Hot–dry–windy (%) |
+|---|---:|---:|---:|---:|
+| Adıyaman | 7 | 15.56 | 3 | 6.67 |
+| Batman | 6 | 13.33 | 1 | 2.22 |
+| Diyarbakır | 7 | 15.56 | 2 | 4.44 |
+| Gaziantep | 6 | 13.33 | 2 | 4.44 |
+| Kilis | 4 | 8.89 | 2 | 4.44 |
+| Mardin | 6 | 13.33 | 2 | 4.44 |
+| Siirt | 6 | 13.33 | 2 | 4.44 |
+| Şırnak | 6 | 13.33 | 2 | 4.44 |
+| Şanlıurfa | 6 | 13.33 | 1 | 2.22 |
 
-These clusters summarize similarity in the variables used to construct the provincial profiles; they are not fire-risk classes.
+Adıyaman and Diyarbakır have the highest empirical hot–dry proportion (15.56%). Adıyaman has the highest empirical hot–dry–windy proportion (6.67%). Kilis has the lowest hot–dry proportion (8.89%). The Gaussian copula is listed as the preferred copula for all nine provinces in the committed summary. This selection should be interpreted alongside the copula diagnostics and the relatively small annual sample (n = 45).
 
-## Figures
+### 9. PCA and hierarchical clustering
 
-All 61 PNG figure files currently present in the repository are embedded below. They are grouped by their figure-number prefixes to make the visual record navigable. Figure filenames are retained so that each image can be matched to its source file.
+The PCA variance table reports that PC1 explains 61.497% of total variance and PC2 explains 20.666%. Together, the first two components account for **82.163%** of the variance.
 
-### Overview and initial diagnostics
+Ward hierarchical clustering with three groups produces the following provincial allocation:
 
-![Descriptive overview](fig8_descriptive_overview_panel.png)
+- **Cluster 1:** Adıyaman, Gaziantep and Kilis.
+- **Cluster 2:** Batman, Diyarbakır, Mardin, Siirt and Şırnak.
+- **Cluster 3:** Şanlıurfa.
 
-![Figure: descriptive distribution](fig1_ (1).png)
+These groups describe similarity in the multivariate provincial profiles used in the PCA/clustering workflow. They are not validated fire-danger categories or wildfire-risk zones.
 
-![FWI components heatmap](fig1_fwi_components_heatmap.png)
+### 10. Goodness-of-fit and statistical validation
 
-![Mean heatmap](fig1_mean_heatmap.png)
+The distribution-comparison table selects the Gamma distribution by AIC for Adıyaman, Gaziantep, Kilis, Siirt and Şanlıurfa, and the Log-Normal distribution for Batman, Diyarbakır, Mardin and Şırnak. The FDR output reports no significant residual Shapiro-test result at the 0.05 level after Benjamini–Hochberg adjustment; the adjusted p-values range from 0.561 to 0.777.
 
-![Median heatmap](fig2_median_heatmap.png)
+These diagnostics relate to the specific distributions and residual series evaluated in the committed validation output. They do not constitute a complete validation of every model in the project.
 
-![Annual FWI OLS](fig1_annual_fwi_ols.png)
+## Figure gallery
 
-![Annual FWI by province](fig3_annual_fwi_9provinces.png)
+The following gallery embeds all **61 PNG files** currently present in the repository. Images are linked by their exact repository filenames.
 
-![Seasonal FWI by province](fig4_seasonal_fwi_9provinces.png)
+![fd.png](./fd.png)
 
-![Minimum and maximum range](fig7_minmax_range.png)
+![fig1_ (1).png](./fig1_%20(1).png)
 
-![Standard deviation heatmap](fig3_sd_heatmap.png)
+![fig1_acf.png](./fig1_acf.png)
 
-![Coefficient of variation heatmap](fig4_cv_heatmap.png)
+![fig1_annual_fwi_ols.png](./fig1_annual_fwi_ols.png)
 
-![Skewness heatmap](fig5_skewness_heatmap.png)
+![fig1_bootstrap_ci95.png](./fig1_bootstrap_ci95.png)
 
-![Kurtosis heatmap](fig6_kurtosis_heatmap.png)
+![fig1_compound_hot_dry.png](./fig1_compound_hot_dry.png)
 
-### Thresholds, extreme-event frequency and duration
+![fig1_fwi_components_heatmap.png](./fig1_fwi_components_heatmap.png)
 
-![Threshold overview](fig1_thresholds.png)
+![fig1_gev_parameters_9provinces.png](./fig1_gev_parameters_9provinces.png)
 
-![P90 threshold](fig1_threshold_p90.png)
+![fig1_kruskal_wallis.png](./fig1_kruskal_wallis.png)
 
-![P95 threshold](fig2_threshold_p95.png)
+![fig1_mean_heatmap.png](./fig1_mean_heatmap.png)
 
-![P99 threshold](fig3_threshold_p99.png)
+![fig1_pettitt_regimes_9provinces.png](./fig1_pettitt_regimes_9provinces.png)
 
-![Extreme event frequency](fig4_extreme_event_frequency.png)
+![fig1_threshold_p90.png](./fig1_threshold_p90.png)
 
-![Seasonal extremes](fig7_seasonal_extremes.png)
+![fig1_thresholds.png](./fig1_thresholds.png)
 
-![Extreme event intensity](fig5_extreme_event_intensity.png)
+![fig2_all6_components_annual_trends.png](./fig2_all6_components_annual_trends.png)
 
-![Event duration](fig6_event_duration.png)
+![fig2_compound_hot_dry_windy.png](./fig2_compound_hot_dry_windy.png)
 
-![Extreme event duration](fig6_extreme_event_duration.png)
+![fig2_dunn_posthoc_heatmap.png](./fig2_dunn_posthoc_heatmap.png)
 
-![Run theory](fig3_run_theory.png)
+![fig2_goodness_of_fit_aic.png](./fig2_goodness_of_fit_aic.png)
 
-![Event declustering](fig4_event_declustering.png)
+![fig2_median_heatmap.png](./fig2_median_heatmap.png)
 
-![FWI intensity benchmarks](fig5_fwi_intensity_benchmarks.png)
+![fig2_pacf.png](./fig2_pacf.png)
 
-### Trend and change-point analysis
+![fig2_pettitt_shift_magnitude.png](./fig2_pettitt_shift_magnitude.png)
 
-![All component annual trends](fig2_all6_components_annual_trends.png)
+![fig2_pot_gpd_thresholds.png](./fig2_pot_gpd_thresholds.png)
 
-![Sen slope versus OLS](fig2_sen_vs_ols.png)
+![fig2_sen_vs_ols.png](./fig2_sen_vs_ols.png)
 
-![Tau versus Sen percentage](fig4_tau_vs_sen_pct.png)
+![fig2_threshold_p95.png](./fig2_threshold_p95.png)
 
-![Pettitt regimes](fig1_pettitt_regimes_9provinces.png)
+![fig3_annual_fwi_9provinces.png](./fig3_annual_fwi_9provinces.png)
 
-![Pettitt shift magnitude](fig2_pettitt_shift_magnitude.png)
+![fig3_changepoint_timeline_all_methods.png](./fig3_changepoint_timeline_all_methods.png)
 
-![Change-point timeline](fig3_changepoint_timeline_all_methods.png)
+![fig3_gev_return_level_curves.png](./fig3_gev_return_level_curves.png)
 
-![Multiple change-point counts](fig4_multiple_cpt_counts.png)
+![fig3_joint_probability.png](./fig3_joint_probability.png)
 
-### Extreme Value Theory and model diagnostics
+![fig3_kolmogorov_smirnov.png](./fig3_kolmogorov_smirnov.png)
 
-![GEV parameters](fig1_gev_parameters_9provinces.png)
+![fig3_pvalues_heatmap.png](./fig3_pvalues_heatmap.png)
 
-![POT GPD thresholds](fig2_pot_gpd_thresholds.png)
+![fig3_run_theory.png](./fig3_run_theory.png)
 
-![GEV return-level curves](fig3_gev_return_level_curves.png)
+![fig3_sd_heatmap.png](./fig3_sd_heatmap.png)
 
-![50-year return-level comparison](fig4_rl50_gev_vs_gpd.png)
+![fig3_spearman_correlation.png](./fig3_spearman_correlation.png)
 
-![Stationary versus non-stationary 100-year return levels](fig5_stat_vs_nonstat_rl100.png)
+![fig3_threshold_p99.png](./fig3_threshold_p99.png)
 
-![Delta AIC model selection](fig6_delta_aic_model_selection.png)
+![fig4_anderson_darling.png](./fig4_anderson_darling.png)
 
-![Goodness-of-fit AIC](fig2_goodness_of_fit_aic.png)
+![fig4_conditional_probability.png](./fig4_conditional_probability.png)
 
-![Kolmogorov–Smirnov diagnostics](fig3_kolmogorov_smirnov.png)
+![fig4_cv_heatmap.png](./fig4_cv_heatmap.png)
 
-![Anderson–Darling diagnostics](fig4_anderson_darling.png)
+![fig4_event_declustering.png](./fig4_event_declustering.png)
 
-![Residual diagnostics](fig5_residual_diagnostics.png)
+![fig4_extreme_event_frequency.png](./fig4_extreme_event_frequency.png)
 
-![OLS R-squared](fig5_ols_r2.png)
+![fig4_multiple_cpt_counts.png](./fig4_multiple_cpt_counts.png)
 
-![FDR correction](fig6_fdr_correction.png)
+![fig4_pca_biplot.png](./fig4_pca_biplot.png)
 
-![Bootstrap confidence intervals](fig1_bootstrap_ci95.png)
+![fig4_rl50_gev_vs_gpd.png](./fig4_rl50_gev_vs_gpd.png)
 
-### Persistence and temporal dependence
+![fig4_seasonal_fwi_9provinces.png](./fig4_seasonal_fwi_9provinces.png)
 
-![ACF](fig1_acf.png)
+![fig4_tau_vs_sen_pct.png](./fig4_tau_vs_sen_pct.png)
 
-![PACF](fig2_pacf.png)
+![fig5_extremal_index.png](./fig5_extremal_index.png)
 
-![Extremal index](fig5_extremal_index.png)
+![fig5_extreme_event_intensity.png](./fig5_extreme_event_intensity.png)
 
-![Event duration distribution](fig6_event_duration.png)
+![fig5_fwi_intensity_benchmarks.png](./fig5_fwi_intensity_benchmarks.png)
 
-![Additional duration distribution](fig6_extreme_event_duration.png)
+![fig5_gaussian_copula.png](./fig5_gaussian_copula.png)
 
-### Compound events and dependence
+![fig5_hierarchical_clustering.png](./fig5_hierarchical_clustering.png)
 
-![Compound hot-dry conditions](fig1_compound_hot_dry.png)
+![fig5_ols_r2.png](./fig5_ols_r2.png)
 
-![Compound hot-dry-windy conditions](fig2_compound_hot_dry_windy.png)
+![fig5_residual_diagnostics.png](./fig5_residual_diagnostics.png)
 
-![Joint probability](fig3_joint_probability.png)
+![fig5_skewness_heatmap.png](./fig5_skewness_heatmap.png)
 
-![Conditional probability](fig4_conditional_probability.png)
+![fig5_stat_vs_nonstat_rl100.png](./fig5_stat_vs_nonstat_rl100.png)
 
-![Gaussian copula](fig5_gaussian_copula.png)
+![fig6_delta_aic_model_selection.png](./fig6_delta_aic_model_selection.png)
 
-![Student-t copula](fig6_t_copula.png)
+![fig6_event_duration.png](./fig6_event_duration.png)
 
-![FWI component heatmap](fig1_fwi_components_heatmap.png)
+![fig6_extreme_event_duration.png](./fig6_extreme_event_duration.png)
 
-![Correlation matrix](fig3_spearman_correlation.png)
+![fig6_fdr_correction.png](./fig6_fdr_correction.png)
 
-### Inter-provincial structure and multivariate analysis
+![fig6_kurtosis_heatmap.png](./fig6_kurtosis_heatmap.png)
 
-![Kruskal–Wallis comparison](fig1_kruskal_wallis.png)
+![fig6_t_copula.png](./fig6_t_copula.png)
 
-![Dunn post-hoc heatmap](fig2_dunn_posthoc_heatmap.png)
+![fig7_minmax_range.png](./fig7_minmax_range.png)
 
-![P-values heatmap](fig3_pvalues_heatmap.png)
+![fig7_seasonal_extremes.png](./fig7_seasonal_extremes.png)
 
-![PCA biplot](fig4_pca_biplot.png)
+![fig8_descriptive_overview_panel.png](./fig8_descriptive_overview_panel.png)
 
-![Hierarchical clustering](fig5_hierarchical_clustering.png)
+## Excel workbooks and tabular outputs
 
-![Bootstrap confidence intervals](fig1_bootstrap_ci95.png)
+The following Excel workbooks are present in the repository:
 
-### Additional repository figures
-
-![Annual FWI overview](fig1_annual_fwi_ols.png)
-
-![Threshold distribution](fig1_thresholds.png)
-
-![Pettitt regime comparison](fig1_pettitt_regimes_9provinces.png)
-
-![GEV parameter comparison](fig1_gev_parameters_9provinces.png)
-
-![Gaussian copula joint structure](fig5_gaussian_copula.png)
-
-![Extremal index comparison](fig5_extremal_index.png)
-
-![PCA and provincial profiles](fig4_pca_biplot.png)
-
-![Inter-provincial cluster structure](fig5_hierarchical_clustering.png)
-
-![Residual series overview](fd.png)
-
-## Excel workbooks and downloadable tables
-
-The repository contains the following Excel workbooks. Select a file to open or download it from GitHub.
-
-| Analytical stage | Excel workbook |
+| Stage | Workbook |
 |---|---|
 | Stage 1 — Descriptive statistics | [stage1_descriptive_statistics_all7_1981_2025.xlsx](./stage1_descriptive_statistics_all7_1981_2025.xlsx) |
-| Stage 2 — Fire-weather index components | [stage2_fwi_components_1981_2025.xlsx](./stage2_fwi_components_1981_2025.xlsx) |
-| Stage 3 — Extreme-event analysis | [stage3_extreme_events_1981_2025.xlsx](./stage3_extreme_events_1981_2025.xlsx) · [stage3_extreme_events_all7_1981_2025.xlsx](./stage3_extreme_events_all7_1981_2025.xlsx) |
+| Stage 2 — FWI components | [stage2_fwi_components_1981_2025.xlsx](./stage2_fwi_components_1981_2025.xlsx) |
+| Stage 3 — Extreme events | [stage3_extreme_events_1981_2025.xlsx](./stage3_extreme_events_1981_2025.xlsx) · [stage3_extreme_events_all7_1981_2025.xlsx](./stage3_extreme_events_all7_1981_2025.xlsx) |
 | Stage 4 — Trend analysis | [stage4_trend_analysis_1981_2025.xlsx](./stage4_trend_analysis_1981_2025.xlsx) |
 | Stage 5 — Change-point analysis | [stage5_changepoint_analysis_1981_2025.xlsx](./stage5_changepoint_analysis_1981_2025.xlsx) |
 | Stage 6 — Extreme Value Theory | [stage6_evt_analysis_1981_2025.xlsx](./stage6_evt_analysis_1981_2025.xlsx) |
 | Stage 7 — Persistence and dependence | [stage7_persistence_dependence_1981_2025.xlsx](./stage7_persistence_dependence_1981_2025.xlsx) · [Stage7_Persistence_Dependence_ALL6.xlsx](./Stage7_Persistence_Dependence_ALL6.xlsx) |
 | Stage 8 — Compound extremes | [Stage8_Compound_Extremes_ALL6.xlsx](./Stage8_Compound_Extremes_ALL6.xlsx) |
-| Stage 9 — Inter-province comparison | [Stage9_InterProvince_Comparison_ALL5.xlsx](./Stage9_InterProvince_Comparison_ALL5.xlsx) |
+| Stage 9 — Inter-provincial comparison | [Stage9_InterProvince_Comparison_ALL5.xlsx](./Stage9_InterProvince_Comparison_ALL5.xlsx) |
 | Stage 10 — Statistical validation | [Stage10_Statistical_Validation_ALL6.xlsx](./Stage10_Statistical_Validation_ALL6.xlsx) |
 
 
-Additional CSV tables include annual extreme-event frequencies, seasonal extremes, event intensity and duration, P90/P95/P99 thresholds, GEV parameters, GPD/POT summaries, return levels, persistence summaries, compound-event summaries, provincial correlations, PCA variance and hierarchical-cluster assignments. They can be accessed from the [repository file list](.).
+Key CSV result tables are also available directly:
+
+- [Kruskal–Wallis results](./01_Kruskal_Wallis.csv)
+- [Bootstrap confidence intervals](./01_Bootstrap_CI95.csv)
+- [P90/P95/P99 thresholds](./Thresholds_P90_P95_P99.csv)
+- [Annual threshold-exceedance frequency](./Annual_Frequency.csv)
+- [Event intensity and duration](./Event_Summary_Intensity_Duration.csv)
+- [Seasonal extremes](./Seasonal_Extremes.csv)
+- [GEV parameters](./Stage6_GEV_Parameters.csv)
+- [GPD/POT summary](./Stage6_GPD_POT_Summary.csv)
+- [Return levels](./Stage6_Return_Levels.csv)
+- [Stationary/non-stationary EVT comparison](./Stage6_Stat_vs_NonStat_EVT.csv)
+- [Persistence summary](./Stage7_Persistence_Summary.csv)
+- [Compound-event summary](./00_Stage8_Compound_Summary.csv)
+- [PCA variance](./04_PCA_Variance.csv)
+- [Hierarchical clusters](./05_Hierarchical_Clusters.csv)
+- [Goodness-of-fit diagnostics](./02_GOF_KS_AD_Residuals.csv)
+- [FDR correction](./06_FDR_Correction.csv)
 
 ## Interpretation and limitations
 
-Several methodological qualifications are essential for a defensible interpretation:
+Several limitations are material to the scientific interpretation of this work:
 
-1. **FWI input compatibility.** The standard Canadian FWI System is conventionally driven by observations near local noon and 24-hour accumulated precipitation. NASA POWER daily aggregates do not automatically satisfy those observation conventions. The repository's FWI-related series should therefore be described as a NASA POWER-derived FWI estimate/proxy unless input timing, initialization, unit conversion and validation against suitable station observations are documented. The index is not an observed fire-danger record.
-2. **Input and code provenance.** The R scripts include fallback pathways and automated file discovery. Before publication, each stage should be rerun from a single documented source dataset, and the exact input file, transformations, missing-data handling, initial moisture-code values and package versions should be recorded. Any fallback or imputed meteorological inputs must be disclosed; they must not be mistaken for measured or downloaded values.
-3. **Trend inference.** Annual series contain only 45 observations per province. Serial dependence, multiple testing and the distinction between a trend in a derived indicator and a trend in actual fire occurrence need to be considered. Report effect sizes and uncertainty alongside p-values.
-4. **Extreme-value extrapolation.** Return periods longer than the observational record are extrapolations, not empirical recurrence intervals. Diagnostics, threshold sensitivity, declustering and confidence intervals are required.
-5. **Compound-event interpretation.** Joint probabilities depend on operational definitions of hot, dry and windy conditions and on the selected copula. They describe meteorological co-occurrence, not the probability of a wildfire.
-6. **No fire observations or fuel data.** The analysis does not include ignition records, burned area, vegetation/fuel moisture, land cover, topography or human activity. It cannot establish wildfire risk, fire impacts or causal drivers.
+1. **FWI input compatibility.** The standard Canadian Fire Weather Index System is conventionally calculated using weather observations representative of local noon and 24-hour precipitation. NASA POWER daily aggregates do not automatically meet those input conventions. Unless the timing, initial moisture-code values, unit conversions and validation against suitable station observations are documented, the calculated series should be described as a NASA POWER-derived FWI estimate or proxy, not as an observation-equivalent standard FWI record.
+2. **Data and code provenance.** Some R scripts contain fallback logic for locating input files or assigning substitute values when expected columns are unavailable. Before publication, every stage should be rerun from a single documented input dataset, and any fallback, imputation or substitute value must be identified and justified. This is particularly important for the inter-provincial and statistical-validation stages.
+3. **Trend interpretation.** The annual summaries contain 45 observations per province. Serial dependence, multiple testing, estimator assumptions and uncertainty should be considered when interpreting trend and change-point outputs. A trend in a derived indicator is not equivalent to a trend in wildfire occurrence.
+4. **Extreme-value extrapolation.** Fifty- and 100-year return levels extend beyond the 45-year annual-maxima record. They are model-based extrapolations and require uncertainty intervals, threshold sensitivity analysis and goodness-of-fit checks.
+5. **Compound-event definitions.** Joint and conditional probabilities depend on the operational definitions of hot, dry and windy conditions, the annual aggregation and the fitted copula. They represent meteorological co-occurrence, not the probability of a wildfire.
+6. **No observed fire or fuel data.** The analysis does not include ignition records, burned area, vegetation/fuel moisture, land cover, topography or human activity. It cannot establish actual wildfire risk, fire impacts or causal drivers.
 
-## Reproducibility and research transparency
+## Reproducibility
 
-The repository includes numbered R scripts (`1. Code.R`–`10. Code.R`), Excel workbooks, CSV tables and PNG figures. For a reproducible research release, the next version should also provide: a single end-to-end execution order; a package/version file; a data dictionary; a clear description of all thresholds and event definitions; a validation section for the FWI calculation; and a provenance record linking every table and figure to its generating script.
+The repository provides ten numbered R analysis stages, Excel workbooks, CSV result tables and PNG figures. For a publication-ready reproducibility package, the full workflow should additionally document the exact NASA POWER request coordinates or grid-cell extraction method, downloaded data files, package versions, FWI initialization and calculation conventions, event-threshold definitions, missing-data handling and the script-to-output mapping for each table and figure.
 
 ## Researcher
 
 **This research was conducted and prepared by Ahmet Solmaz.**
 
-The repository is presented as an independent research portfolio project in climatology and environmental geography.
-
-## Citation
+## Suggested citation
 
 Solmaz, A. (2026). *Changing Fire Weather Extremes, Persistence and Compound Meteorological Conditions in Southeastern Türkiye (1981–2025).* GitHub repository.
 
 ---
 
-*Keywords:* Fire weather; fire-conducive meteorological conditions; climate extremes; NASA POWER; extreme value theory; GEV; GPD; POT; Mann–Kendall; Sen's slope; Pettitt test; PELT; persistence; run theory; extremal index; compound extremes; copula; principal component analysis; Southeastern Türkiye.
+**Keywords:** Fire weather; meteorological extremes; NASA POWER; Southeastern Türkiye; extreme value theory; GEV; GPD; peaks over threshold; Mann–Kendall; Sen's slope; Pettitt test; PELT; persistence; run theory; extremal index; compound extremes; copula; principal component analysis; hierarchical clustering.
