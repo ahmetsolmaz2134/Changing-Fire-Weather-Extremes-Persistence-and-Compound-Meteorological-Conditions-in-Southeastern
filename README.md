@@ -242,7 +242,7 @@ The following gallery embeds all **61 PNG files** currently present in the repos
 
 ![fd.png](./fd.png)
 
-![fig1_ (1).png](./fig1_%20(1).png)
+![fig1_ (1).png](./fig1_%20%281%29.png)
 
 ![fig1_acf.png](./fig1_acf.png)
 
