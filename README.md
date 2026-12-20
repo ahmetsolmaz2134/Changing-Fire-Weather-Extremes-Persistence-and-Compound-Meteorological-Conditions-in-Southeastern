@@ -204,7 +204,33 @@ Ward hierarchical clustering with three groups produces the following provincial
 
 These groups describe similarity in the multivariate provincial profiles used in the PCA/clustering workflow. They are not validated fire-danger categories or wildfire-risk zones.
 
-### 10. Goodness-of-fit and statistical validation
+The PCA loading matrix provides additional information about the structure of the first two components. PC1 has its largest absolute loadings for the P90 FWI indicator (−0.470), mean FWI indicator (−0.468), FWI standard deviation (−0.454) and mean wind speed (−0.447). This suggests that the first axis primarily separates provinces according to the overall level and variability of the derived fire-weather indicator, together with wind conditions. PC2 is dominated by mean relative humidity (−0.757) and mean precipitation (−0.482), indicating a secondary contrast associated with atmospheric moisture conditions. The sign of a principal component is mathematically arbitrary; interpretation should therefore focus on the relative magnitude and grouping of loadings rather than whether a loading is positive or negative.
+
+### 10. Inter-provincial synchrony: Spearman correlation
+
+The committed Spearman matrix shows positive rank associations between all pairs of provincial annual FWI-indicator series. The strongest coefficients are Siirt–Şırnak (ρ = 0.949), Batman–Siirt (ρ = 0.928), Gaziantep–Kilis (ρ = 0.916), Diyarbakır–Mardin (ρ = 0.903) and Adıyaman–Şanlıurfa (ρ = 0.887). The weakest reported association is Adıyaman–Şırnak (ρ = 0.527), followed by Adıyaman–Siirt (ρ = 0.543).
+
+These coefficients describe the degree to which annual rankings vary together across province pairs. They may indicate shared regional-scale variability, but they do not establish a causal connection, a common physical driver or statistically significant association. The correlation output provided in the repository contains coefficients but does not include the corresponding p-values or confidence intervals; inferential claims should therefore be withheld until those quantities are calculated and reported.
+
+### 11. Pairwise comparisons and a data-validation issue
+
+The repository includes a Dunn post-hoc table with Holm-adjusted p-values following the Kruskal–Wallis analysis. However, the reported approximate z-statistics and adjusted p-values appear internally inconsistent. For example, a z-statistic close to −1.18 would not ordinarily correspond to a two-sided p-value on the order of 10⁻⁸. The pairwise table should therefore not be used to identify specific significant province pairs until the test has been rerun and the z-statistics, raw p-values and Holm-adjusted p-values have been checked against one another. The significant omnibus Kruskal–Wallis results remain a separate result, but they do not resolve this pairwise-output issue.
+
+### 12. Integrated interpretation of the main findings
+
+Taken together, the committed outputs point to several distinct dimensions of fire-conducive meteorological variability across Southeastern Türkiye:
+
+- **Indicator level:** Şanlıurfa has the highest reported mean annual indicator (47.007; 95% bootstrap CI: 45.417–48.537), while Batman has the lowest (32.528; CI: 31.581–33.566). Gaziantep is also relatively high (42.312; CI: 40.915–43.692). These comparisons concern the derived indicator and should not be translated into observed wildfire risk.
+- **Upper-tail behaviour:** Şanlıurfa has the highest province-specific P90, P95 and P99 thresholds, whereas Kilis has the lowest. Adıyaman has the largest reported maximum (123.001), demonstrating that the province with the highest mean or percentile threshold does not necessarily have the single largest observed extreme.
+- **Event frequency versus persistence:** Diyarbakır has the highest reported P90 event count and annual event rate, but Şırnak has the longest mean P90 event duration and Siirt has the longest individual event. Frequency and duration therefore provide different information and should not be collapsed into one ranking.
+- **Seasonality:** JJA dominates the threshold exceedance rates in all nine provinces. This identifies a strong warm-season concentration in the derived meteorological indicator, although the seasonal-rate denominator must be clarified before the rates are described as percentages or probabilities.
+- **Compound conditions:** Hot–dry years account for 15.56% of the 45-year record in both Adıyaman and Diyarbakır. Adıyaman has the largest hot–dry–windy proportion (6.67%). These annual frequencies are based on the operational event definitions in the analysis and are not estimates of wildfire occurrence.
+- **Regional structure:** The first two PCA axes explain 82.163% of the reported variance, while the Spearman matrix indicates positive co-variation across all province pairs. The clustering output groups provinces into three multivariate profiles, with Şanlıurfa forming a single-province cluster in the selected three-cluster solution. These are statistical groupings, not fire-danger classes.
+- **Persistence and extremes:** Lag-1 autocorrelation is highest in Şanlıurfa (0.340), while the EVT outputs identify several province-specific model-comparison signals. The 50- and 100-year return levels, however, are extrapolations from a 45-year record and require uncertainty quantification before substantive interpretation.
+
+The most defensible overall conclusion is that the nine provinces do not exhibit one uniform fire-weather profile. The results distinguish between relatively high average indicator levels, high event frequency, prolonged threshold exceedances, upper-tail extremes and compound-condition frequency. This multidimensional pattern is a useful basis for further climatological investigation, but the current dataset does not support claims about actual wildfire probability, burned area or causal fire drivers.
+
+### 13. Goodness-of-fit and statistical validation
 
 The distribution-comparison table selects the Gamma distribution by AIC for Adıyaman, Gaziantep, Kilis, Siirt and Şanlıurfa, and the Log-Normal distribution for Batman, Diyarbakır, Mardin and Şırnak. The FDR output reports no significant residual Shapiro-test result at the 0.05 level after Benjamini–Hochberg adjustment; the adjusted p-values range from 0.561 to 0.777.
 
@@ -357,6 +383,10 @@ The following Excel workbooks are present in the repository:
 Key CSV result tables are also available directly:
 
 - [Kruskal–Wallis results](./01_Kruskal_Wallis.csv)
+- [Dunn post-hoc comparisons with Holm adjustment — requires validation before interpretation](./02_Dunn_PostHoc_Holm.csv)
+- [Spearman inter-provincial correlation matrix](./03_Spearman_Cor_Matrix.csv)
+- [PCA loadings](./04_PCA_Loadings.csv)
+- [PCA scores](./04_PCA_Scores.csv)
 - [Bootstrap confidence intervals](./01_Bootstrap_CI95.csv)
 - [P90/P95/P99 thresholds](./Thresholds_P90_P95_P99.csv)
 - [Annual threshold-exceedance frequency](./Annual_Frequency.csv)
@@ -379,10 +409,11 @@ Several limitations are material to the scientific interpretation of this work:
 
 1. **FWI input compatibility.** The standard Canadian Fire Weather Index System is conventionally calculated using weather observations representative of local noon and 24-hour precipitation. NASA POWER daily aggregates do not automatically meet those input conventions. Unless the timing, initial moisture-code values, unit conversions and validation against suitable station observations are documented, the calculated series should be described as a NASA POWER-derived FWI estimate or proxy, not as an observation-equivalent standard FWI record.
 2. **Data and code provenance.** Some R scripts contain fallback logic for locating input files or assigning substitute values when expected columns are unavailable. Before publication, every stage should be rerun from a single documented input dataset, and any fallback, imputation or substitute value must be identified and justified. This is particularly important for the inter-provincial and statistical-validation stages.
-3. **Trend interpretation.** The annual summaries contain 45 observations per province. Serial dependence, multiple testing, estimator assumptions and uncertainty should be considered when interpreting trend and change-point outputs. A trend in a derived indicator is not equivalent to a trend in wildfire occurrence.
-4. **Extreme-value extrapolation.** Fifty- and 100-year return levels extend beyond the 45-year annual-maxima record. They are model-based extrapolations and require uncertainty intervals, threshold sensitivity analysis and goodness-of-fit checks.
-5. **Compound-event definitions.** Joint and conditional probabilities depend on the operational definitions of hot, dry and windy conditions, the annual aggregation and the fitted copula. They represent meteorological co-occurrence, not the probability of a wildfire.
-6. **No observed fire or fuel data.** The analysis does not include ignition records, burned area, vegetation/fuel moisture, land cover, topography or human activity. It cannot establish actual wildfire risk, fire impacts or causal drivers.
+3. **Trend interpretation.** The annual summaries contain 45 observations per province. Serial dependence, multiple testing, estimator assumptions and uncertainty should be considered when interpreting trend and change-point outputs. A trend in a derived indicator is not equivalent to a trend in wildfire occurrence. The trend-analysis workbook is linked above, but the corresponding detailed trend-summary CSV is not currently included among the committed CSV outputs; numerical trend claims should not be added until the workbook results are checked and the summary table is made directly inspectable.
+4. **Pairwise post-hoc output.** The committed Dunn table contains apparent inconsistencies between its approximate z-statistics and Holm-adjusted p-values. Pairwise significance claims have therefore been withheld pending recalculation and verification.
+5. **Extreme-value extrapolation.** Fifty- and 100-year return levels extend beyond the 45-year annual-maxima record. They are model-based extrapolations and require uncertainty intervals, threshold sensitivity analysis and goodness-of-fit checks.
+6. **Compound-event definitions.** Joint and conditional probabilities depend on the operational definitions of hot, dry and windy conditions, the annual aggregation and the fitted copula. They represent meteorological co-occurrence, not the probability of a wildfire.
+7. **No observed fire or fuel data.** The analysis does not include ignition records, burned area, vegetation/fuel moisture, land cover, topography or human activity. It cannot establish actual wildfire risk, fire impacts or causal drivers.
 
 ## Reproducibility
 
