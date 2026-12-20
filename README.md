@@ -144,6 +144,23 @@ The seasonal output indicates that the largest P90, P95 and P99 rates occur in J
 
 The output reports zero DJF rates for all provinces at all three thresholds. These seasonal rates are interpreted according to the definitions and denominators used in the repository's seasonal summary table; they should not be interpreted as percentages of annual days unless that denominator is explicitly confirmed.
 
+### 5A. Trend and change-point evidence
+
+The trend-analysis outputs provide an important qualification to the spatial and event-based findings above. The annual Mann–Kendall assessment does not identify a statistically significant monotonic trend in the annual FWI-indicator series for any of the nine provinces at the 0.05 significance level. This result means that a consistent year-on-year monotonic increase or decrease was not detected in the annual series; it does not demonstrate that the series is temporally invariant or that seasonal behaviour is unchanged.
+
+In contrast, the Seasonal Mann–Kendall results identify statistically significant seasonal trend signals for two provinces:
+
+| Province | Seasonal Mann–Kendall p-value | Interpretation at α = 0.05 |
+|---|---:|---|
+| Diyarbakır | 0.0119 | Statistically significant seasonal trend signal |
+| Mardin | 0.0160 | Statistically significant seasonal trend signal |
+
+These seasonal results indicate that trend behaviour can depend on temporal aggregation. The absence of a significant annual monotonic trend is therefore not inconsistent with the detection of a seasonal trend signal. The direction and magnitude of each seasonal trend should be reported from the corresponding Sen-slope estimates and seasonal test output; p-values alone do not establish whether the indicator increased or decreased.
+
+The Pettitt change-point results do not identify a statistically significant single change point at α = 0.05 in the nine provincial annual series. For example, the reported Diyarbakır Pettitt p-value is 0.7193. Accordingly, the available outputs do not support a claim of a statistically confirmed abrupt annual regime shift. Change-point algorithms such as PELT may still identify candidate segment boundaries, but these should be distinguished from statistically significant and independently validated breakpoints.
+
+Taken together, the trend and change-point outputs suggest that the most defensible interpretation is spatial and seasonal heterogeneity rather than a uniform annual increase across the entire study region. This distinction is central to the study: changes in seasonal behaviour, event frequency, event duration and compound-condition occurrence can be relevant even when an annual monotonic trend is not statistically significant.
+
 ### 6. Extreme Value Theory: GEV and GPD/POT
 
 The GEV parameter table contains 45 annual maxima per province. The largest reported annual maximum is 123.001 for Adıyaman, followed by 116.413 for Şanlıurfa and 112.377 for Gaziantep. The smallest is 76.492 for Siirt.
